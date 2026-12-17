@@ -109,15 +109,16 @@
           <Button as-child variant="outline" size="sm" class="rounded-full"><RouterLink to="/products">{{ t('home.featured.viewAll') }}</RouterLink></Button>
         </div>
 
-        <div v-if="productsLoading" class="grid gap-4 grid-cols-[repeat(auto-fill,minmax(228px,1fr))]">
-          <div v-for="i in 10" :key="i" class="h-[280px] rounded-lg border bg-card"></div>
+        <div v-if="productsLoading" class="space-y-3">
+          <div v-for="i in 10" :key="i" class="h-[122px] animate-pulse rounded-2xl border bg-card"></div>
         </div>
-        <div v-else-if="products.length" class="grid gap-4 grid-cols-[repeat(auto-fill,minmax(228px,1fr))]">
-          <VaultProductCard
+        <div v-else-if="products.length" class="space-y-3">
+          <VaultProductListItem
             v-for="(product, idx) in products"
             :key="product.id"
             :product="product"
             :index="idx"
+            variant="glass"
             @quick-buy="openQuickBuy"
           />
         </div>
@@ -178,7 +179,6 @@ import { useProductList } from '../../composables/useProductList'
 import { useProductListGroups } from '../../composables/useProductListGroups'
 import { usePageSeo } from '../../composables/usePageSeo'
 import { useAppStore } from '../../stores/app'
-import VaultProductCard from './components/VaultProductCard.vue'
 import VaultProductListItem from './components/VaultProductListItem.vue'
 import VaultCategorySidebar from './components/VaultCategorySidebar.vue'
 import VaultBannerHero from './components/VaultBannerHero.vue'

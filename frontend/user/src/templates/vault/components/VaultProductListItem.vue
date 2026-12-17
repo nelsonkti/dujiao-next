@@ -9,8 +9,8 @@
   >
     <!-- Thumbnail -->
     <span
-      class="relative grid h-16 w-16 flex-none place-items-center overflow-hidden rounded-[11px] sm:h-[86px] sm:w-[86px]"
-      :class="coverClass"
+      class="relative grid flex-none place-items-center overflow-hidden rounded-[11px]"
+      :class="[coverClass, variant === 'glass' ? 'h-16 w-16 sm:h-[86px] sm:w-[86px]' : 'h-14 w-14 sm:h-16 sm:w-16']"
     >
       <img v-if="coverImage" :src="coverImage" :alt="title" loading="lazy" class="absolute inset-0 h-full w-full object-cover" @error="imageErrored = true" />
       <Package v-else class="relative z-[1] h-6 w-6 text-white" />
